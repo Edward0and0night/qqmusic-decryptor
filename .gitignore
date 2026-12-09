@@ -1,0 +1,29 @@
+# ---- 产物：不进仓库（只挂 Release 页）----
+*.exe
+build/
+dist/
+*.spec
+
+# ---- Python 中间产物 ----
+__pycache__/
+__pycache__
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# ---- 运行期生成物（本机缓存 / 日志 / 临时文件）----
+*.log
+*.part
+*.tmp
+*.__pycache__
+
+# ---- 测试输出（合成样本跑出来的目录）----
+测试输出/
+样本文件/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

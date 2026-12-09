@@ -1,0 +1,8 @@
+# 运行依赖（解密核心 qmc_core 零第三方依赖；以下为 GUI 与歌词功能所需）
+customtkinter>=5.2
+tkinterdnd2>=0.3
+mutagen>=1.47
+
+# 打包与图标生成（仅 build_exe.bat / tools/make_icon.py 需要）
+pyinstaller>=6.0
+pillow>=10.0
