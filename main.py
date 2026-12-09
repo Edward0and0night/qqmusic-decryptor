@@ -75,7 +75,7 @@ def _run_cli(args):
     parser.add_argument('-o', '--output-dir', default=None, help='输出目录（默认与源文件同目录）')
     parser.add_argument('--no-fetch', action='store_true', help='禁止联网自动获取密钥')
     parser.add_argument('--lyrics', action='store_true',
-                        help='嵌入歌词到 FLAC/OGG（优先同名 .lrc，其次在线取词）')
+                        help='嵌入歌词到 FLAC/OGG/MP3（优先同名 .lrc，其次在线取词）')
     parser.add_argument('--overwrite', action='store_true', help='覆盖已存在的输出文件')
     parser.add_argument('--ekey', default=None, help='手动指定 EKey（无内嵌密钥的文件）')
     parser.add_argument('--ekey-db', default=None, metavar='DB',

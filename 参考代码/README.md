@@ -10,7 +10,7 @@
 | `qmc_decrypt_ref.py` | [HowenXu/qmc-decrypt](https://github.com/HowenXu/qmc-decrypt) | GPL-3.0 | `app/qmc_core.py` 的主要移植底稿 |
 | `qmc_crypto.c` / `qmc_crypto.h` | unlock-music 系 C 实现 | MIT | V1/V2 流密码交叉验证 |
 | `qmc_crypto.rs` / `qmc_decode.rs` / `main.rs` | [unlock-music](https://github.com/unlock-music) Rust 实现 | MIT | 官方算法与测试向量（自检向量来源） |
-| `LDDC/` | [chenmozhijin/LDDC](https://github.com/chenmozhijin/LDDC) | GPL-3.0 | `app/tripledes.py` 原样收录；`app/lyrics.py` 的 QRC 解密/解析依据 |
+| `LDDC/` | [chenmozhijin/LDDC](https://github.com/chenmozhijin/LDDC) | GPL-3.0-only | `app/tripledes.py` 原样收录；`app/lyrics.py` 的 QRC 解密/解析依据 |
 | `ownlight/` | [ownlight6/qmc-decoder](https://github.com/ownlight6/qmc-decoder) | GPL-3.0 | `app/ekey_fetch.py` 的凭据提取与 GetEVkey 方案移植底稿 |
 
 ## 维护提示

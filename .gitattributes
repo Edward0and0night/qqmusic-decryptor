@@ -1,0 +1,5 @@
+# Windows 批处理必须是 CRLF：cmd 解析含中文（UTF-8）的 LF 批处理会错行，
+# 导致 build_exe.bat 打包失败（第 24 轮实测）。无论 core.autocrlf 如何设置，
+# 检出时一律转为 CRLF。
+*.bat text eol=crlf
+*.cmd text eol=crlf

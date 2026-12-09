@@ -822,6 +822,51 @@ class TestEkeyDbRobustness(unittest.TestCase):
         self.assertIsNone(q._try_all_ekeys('/nonexistent/x.db', bytes(100)))
 
 
+class TestReplaceFailReason(unittest.TestCase):
+    """覆盖失败原因细分（问题清单：os.replace 错误细分）。"""
+
+    def setUp(self):
+        self.work = tempfile.mkdtemp(prefix='qmc_replace_')
+        self.target = os.path.join(self.work, '歌.flac')
+        with open(self.target, 'wb') as f:
+            f.write(b'x')
+
+    def tearDown(self):
+        try:
+            os.chmod(self.target, 0o666)
+        except OSError:
+            pass
+
+    def _winerr(self, code):
+        e = OSError(13, 'denied')
+        e.winerror = code
+        return e
+
+    def test_sharing_violation_is_in_use(self):
+        for code in (32, 33):
+            msg = batch._replace_fail_reason(self._winerr(code), self.target)
+            self.assertIn('正被其他程序使用', msg)
+
+    def test_readonly_target(self):
+        os.chmod(self.target, 0o444)
+        if os.access(self.target, os.W_OK):
+            self.skipTest('当前账户无视只读位（如 root）')
+        msg = batch._replace_fail_reason(PermissionError(13, 'denied'),
+                                         self.target)
+        self.assertIn('只读', msg)
+
+    def test_ambiguous_permission_lists_both(self):
+        msg = batch._replace_fail_reason(PermissionError(13, 'denied'),
+                                         self.target)
+        self.assertIn('可能正在播放', msg)
+        self.assertIn('写入权限', msg)
+
+    def test_other_oserror_keeps_detail(self):
+        msg = batch._replace_fail_reason(OSError(28, 'No space left'),
+                                         self.target)
+        self.assertIn('No space left', msg)
+
+
 class TestPlatformGuard(unittest.TestCase):
     def test_import_without_windows_init(self):
         """ekey_fetch 可在无 kernel32 绑定的情况下 import（跨平台前提）。"""

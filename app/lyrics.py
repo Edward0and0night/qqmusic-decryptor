@@ -8,8 +8,10 @@
      的提取机制；返回 QRC（hex），用 LDDC 的 3DES 实现解密后转 LRC
 
 嵌入：FLAC → VorbisComment（LYRICS=带时间轴 LRC，UNSYNCEDLYRICS=纯文本）；
-     OGG → 同样是 VorbisComment。mutagen 只增改元数据块，音频帧不动
-     （音频位级不变，STREAMINFO 的音频 MD5 不受影响）。
+     OGG → 同样是 VorbisComment；
+     MP3 → ID3 SYLT（逐行同步歌词）+ USLT（纯文本）。
+     mutagen 只增改元数据块/标签，音频帧不动（音频位级不变，
+     FLAC STREAMINFO 的音频 MD5 不受影响）。
 
 QRC 解密/格式解析依据（GPL-3.0，署名见 tripledes.py 与下方注释）：
   https://github.com/chenmozhijin/LDDC  LDDC/core/decryptor/__init__.py、

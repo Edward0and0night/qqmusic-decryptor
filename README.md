@@ -57,7 +57,7 @@ QQ音乐的加密文件分**两代**，密钥所在位置完全不同。这是�
 界面支持：
 
 - 深浅色主题一键切换，设置自动记忆
-- 并发解密（1–4 个文件同时处理）
+- 并发解密（界面可选 1–4 个文件同时处理；命令行 `-j` 上限 8）
 - 嵌入歌词（优先取同名 `.lrc`，其次 QQ音乐在线取词；支持 FLAC / OGG / MP3）
 - 失败项一键重试、完成后直接打开输出目录
 
@@ -71,7 +71,7 @@ python main.py --cli 音乐文件夹 --lyrics              # 解密并嵌入歌�
 python main.py --cli --no-fetch 音乐文件夹            # 禁止联网获取密钥
 python main.py --cli 文件 --ekey <key>                # 手动指定 EKey
 python main.py --cli 目录 --ekey-db player_process_db --try-all-keys
-python main.py --cli 目录 -j 4                        # 4 个文件并发
+python main.py --cli 目录 -j 4                        # 4 个文件并发（命令行上限 8）
 python main.py --selftest                             # 算法自检（18 项官方向量）
 ```
 
@@ -105,7 +105,7 @@ build_exe.bat
 python app/run_tests.py
 ```
 
-可移植回归套件（合成数据、离线、任何机器可跑）。若未安装 GUI 依赖
+可移植回归套件（65 项；合成数据、离线、任何机器可跑）。若未安装 GUI 依赖
 （`customtkinter` / `tkinterdnd2`），涉及界面与主题的用例会**自动跳过**，
 只跑算法与批处理部分。
 
@@ -119,6 +119,7 @@ main.py                入口（GUI / CLI / 自检）
 build_exe.bat          重新打包 exe
 assets/app.ico         应用图标
 tools/make_icon.py     图标生成脚本
+tools/make_version_info.py  生成 exe 版本资源（版本号取自 app/gui.py）
 app/qmc_core.py        解密算法核心（移植自 unlock-music 官方 Rust 实现）
 app/ekey_fetch.py      musicex 新版密钥自动获取（凭据提取 + GetEVkey API）
 app/ekey_store.py      密钥本地缓存
@@ -130,6 +131,8 @@ app/gui.py             图形界面
 app/theme.py           暖白设计系统（色板 / 圆角 / 间距 / 字体令牌）
 app/settings.py        设置记忆
 app/tests/             可移植回归套件
+app/run_tests.py       测试入口（python app/run_tests.py）
+使用说明.md            面向使用者的详细说明（歌词 / 各版本功能 / 常见问题）
 requirements.txt       运行与打包依赖
 LICENSE                GPL-3.0 全文
 NOTICE.md              第三方代码与许可声明
@@ -148,7 +151,7 @@ NOTICE.md              第三方代码与许可声明
 | 文件 | 上游 | 许可 |
 |---|---|---|
 | `app/qmc_core.py` | [HowenXu/qmc-decrypt](https://github.com/HowenXu/qmc-decrypt)（算法 1:1 移植自 [unlock-music](https://github.com/unlock-music) 官方 Rust 实现，MIT） | GPL-3.0 |
-| `app/tripledes.py` | [chenmozhijin/LDDC](https://github.com/chenmozhijin/LDDC)（原样收录，仅将 memoize 换为 lru_cache） | GPL-3.0 |
+| `app/tripledes.py` | [chenmozhijin/LDDC](https://github.com/chenmozhijin/LDDC)（原样收录，仅将 memoize 换为 lru_cache） | GPL-3.0-only |
 | `app/ekey_fetch.py` | [ownlight6/qmc-decoder](https://github.com/ownlight6/qmc-decoder)（凭据提取与 GetEVkey 方案 Python 移植） | GPL-3.0 |
 | `app/lyrics.py`（QRC 部分） | LDDC 的思路与常量 | GPL-3.0 |
 

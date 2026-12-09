@@ -13,6 +13,28 @@ import flac_check
 import lyrics
 
 _TARGETS_LOCK = threading.Lock()
+
+
+def _replace_fail_reason(exc, target):
+    """把 os.replace 覆盖失败的 OSError 归类为用户可读的原因。
+
+    Windows 上「文件被播放器锁定」与「无写权限」常同为 WinError 5，
+    无法可靠区分，因此只对能确定的情形给出具体文案：
+      - WinError 32/33（共享/锁定冲突）→ 正被其他程序使用
+      - 目标带只读属性（os.access 在 Windows 上即检查该属性）→ 只读
+      - 其余 PermissionError / WinError 5 → 两种可能并列提示，不硬猜
+    """
+    win = getattr(exc, 'winerror', None)
+    if win in (32, 33):
+        return '目标文件正被其他程序使用（可能正在播放）'
+    if isinstance(exc, PermissionError) or win == 5:
+        try:
+            if os.path.exists(target) and not os.access(target, os.W_OK):
+                return '目标文件为只读，无法覆盖'
+        except OSError:
+            pass
+        return '无法覆盖目标文件（可能正在播放，或缺少写入权限）'
+    return '覆盖目标文件失败（%s）' % (getattr(exc, 'strerror', None) or exc)
 _RESERVED = {}       # 在途占位名→源文件（qmc_core 选名时登记，发布时消费）
 _BASE_CLAIMED = {}   # 基名→首个发布它的源文件（覆盖语义先到先得）
 _BATCH_ACTIVE = False  # run_batch 执行中标志（独立调用不登记基名所有权）
@@ -184,9 +206,10 @@ def process_file(path, output_dir, auto_fetch=True, overwrite=False,
                     try:
                         os.replace(cur, plain)
                         out_path = plain
-                    except OSError:
-                        note('目标文件被占用（可能正在播放），本次输出保留为: %s'
-                             % os.path.basename(out_path))
+                    except OSError as e:
+                        note('%s，本次输出保留为: %s'
+                             % (_replace_fail_reason(e, plain),
+                                os.path.basename(out_path)))
                 elif cur != os.path.abspath(plain):
                     collided = True
                     note('基名已被其他文件占用，本次保留为: %s'
