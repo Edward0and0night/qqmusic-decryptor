@@ -49,7 +49,7 @@ QQ音乐的加密文件分**两代**，密钥所在位置完全不同。这是�
 
 ## 快速使用
 
-1. 运行 `QQ音乐解密助手.exe`（或 `python main.py`）
+1. 运行 `QQMusicDecryptor.exe`（Release 页下载名；本地打包产物名为 `QQ音乐解密助手.exe`），或 `python main.py`
 2. 把音乐**文件或文件夹拖进窗口**（或点「选择文件夹」）
 3. 选输出位置——默认输出到源文件所在文件夹，**源文件永远保留不动**
 4. 点 **▶ 开始解密**，等进度条走完
@@ -114,7 +114,7 @@ python app/run_tests.py
 ## 目录结构
 
 ```
-QQ音乐解密助手.exe     成品程序（不进仓库，见 Release 页）
+QQMusicDecryptor.exe   成品程序（不进仓库，见 Release 页下载）
 main.py                入口（GUI / CLI / 自检）
 build_exe.bat          重新打包 exe
 assets/app.ico         应用图标
