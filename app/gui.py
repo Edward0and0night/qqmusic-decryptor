@@ -22,7 +22,7 @@ import settings
 import theme as T
 
 APP_NAME = 'QQ音乐解密助手'
-APP_VERSION = '1.4'
+APP_VERSION = '1.4.1'
 
 # 字体统一从 theme 取（此处不再重复定义别名，避免死常量）
 STATUS_TEXT = {
